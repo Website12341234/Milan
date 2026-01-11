@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milan Meme Vault</title>
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #111;
+        color: #fff;
+        text-align: center;
+    }
+
+    /* Password screen */
+    #lockscreen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #000, #1a1a1a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+    }
+
+    #lockscreen input {
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: none;
+        width: 260px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    #lockscreen button {
+        margin-top: 12px;
+        padding: 10px 18px;
+        font-size: 15px;
+        border: none;
+        border-radius: 6px;
+        background: #ff3c3c;
+        color: white;
+        cursor: pointer;
+    }
+
+    #lockscreen button:hover {
+        background: #ff5a5a;
+    }
+
+    #error {
+        color: #ff6b6b;
+        margin-top: 10px;
+        display: none;
+    }
+
+    header {
+        padding: 2rem 1rem;
+        background: #ff3c3c;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    section {
+        padding: 2rem 1rem;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .meme {
+        background: #1f1f1f;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .meme img {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    footer {
+        padding: 1rem;
+        background: #000;
+        color: #aaa;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="lockscreen">
+    <h2>🔒 Milan Meme Vault</h2>
+    <p>Enter the sacred password</p>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Enter</button>
+    <div id="error">❌ Wrong password, Milan.</div>
+</div>
+
+<header>
+    <h1>💀 Milan’s Meme Website</h1>
+    <p>For elite humor only (Madrid fans welcome)</p>
+</header>
+
+<section>
+    <div class="meme">
+        <h2>When Milan says Madrid is mid</h2>
+        <img src="https://i.imgflip.com/30b1gx.jpg" alt="Meme">
+        <p>Instant regret.</p>
+    </div>
+
+    <div class="meme">
+        <h2>Milan watching Real Madrid win again</h2>
+        <img src="https://i.imgflip.com/4/1bij.jpg" alt="Meme">
+        <p>“Next year bro trust”</p>
+    </div>
+
+    <div class="meme">
+        <h2>POV: Milan opens this website</h2>
+        <img src="https://i.imgflip.com/5w3v6n.jpg" alt="Meme">
+        <p>Absolutely cooked.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Meme Industries · Milan is never living this down
+</footer>
+
+<script>
+    const correctPassword = "milanlikesmadrid1234";
+
+    function checkPassword() {
+        const input = document.getElementById("password").value;
+        const error = document.getElementById("error");
+
+        if (input === correctPassword) {
+            document.getElementById("lockscreen").style.display = "none";
+        } else {
+            error.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
